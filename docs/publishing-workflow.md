@@ -54,7 +54,7 @@ Use descriptive filenames, alt text and reasonably sized images. No automatic im
 
 ## Approval and publication
 
-1. **Agent:** Help research, fact-check and preview the piece under `WRITING-POLICY.md`. Keep unresolved claims in the tracker. Passing checks is not editorial approval.
+1. **Agent:** Help research, fact-check and preview the piece under `WRITING-POLICY.md`. Passing checks is not editorial approval.
 2. **Author:** Resolve outstanding claims, review the final text, and mark the exact letter row **Reviewed** and **Approved** in `DRAFT-REVIEW-TRACKER.md`. A copy-ready approval is:
 
    > I approve the final text of `<letter-slug>` for publication on www.jenperret.com. Set `draft: false` and prepare its publishing pull request. Social distribution requires a separate approval.
