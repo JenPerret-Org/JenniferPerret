@@ -36,7 +36,9 @@ The production site URL comes from `config/publishing.json` (`site`); staging bu
    ---
    ```
 
-   The other pillars are `building-agents` and `ai-general`. A missing `draft` flag defaults to **true**, not published. Hero images are optional, but require alt text when supplied. Omit unused hero/social fields rather than leaving empty strings. Social variants support all seven PolyPost platform IDs listed in the social guide. They do not constitute social approval.
+   The other pillars are `building-agents` and `ai-general`. Use `pillar: ai-general` for **The Bigger Picture** and `tags` for the specific topics a letter covers.
+
+   A missing `draft` flag defaults to **true**, not published. Hero images are optional, but require alt text when supplied. Omit unused hero/social fields rather than leaving empty strings. Social variants support all seven PolyPost platform IDs listed in the social guide. They do not constitute social approval.
 
 3. **Agent or author:** Run `npm run dev` and open its localhost address. Development includes drafts and future letters, visibly marked, with `noindex, nofollow`. RSS and public JSON still expose only publishable letters. Never tunnel or publicly host the editorial development server: `noindex` is not access control.
 

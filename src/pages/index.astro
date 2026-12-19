@@ -1,26 +1,21 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getLetters } from '../lib/letters';
+import { pillars } from '../lib/publishing.mjs';
 
 const sortedPosts = await getLetters();
 const latestPosts = sortedPosts.slice(0, 6);
 
 const pillarLabels: Record<string, { label: string; color: string; description: string }> = {
   'agents-coding': {
-    label: 'Agents Writing Code',
-    color: 'text-brand-blue',
+    ...pillars['agents-coding'],
     description: 'How do we ensure the security and compliance guardrails we built for human developers still hold when agents are writing the code? This is where my head is: software supply chain governance in an agentic world.',
   },
   'building-agents': {
-    label: 'Building Agentic Solutions',
-    color: 'text-brand-orange',
+    ...pillars['building-agents'],
     description: 'Patterns, architectures, and hard-won lessons from building multi-agent orchestration systems. The how of making agents work together.',
   },
-  'ai-general': {
-    label: 'AI: The Bigger Picture',
-    color: 'text-brand-pink',
-    description: 'The broader AI landscape: tools, trends, takes, and the occasional existential question about where all of this is heading.',
-  },
+  'ai-general': pillars['ai-general'],
 };
 
 const pillarDots: Record<string, string> = {
