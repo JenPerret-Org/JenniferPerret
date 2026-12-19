@@ -28,11 +28,12 @@ Fact-check notes below cover every letter. "Reviewed" and "Approved" remain your
 | 015 | [From Tangent to AgentCraftworks Hub: Building the Cockpit for Agent Governance](src/content/letter/015-tangent-to-hub.md) | 2026-03-28 | [ ] | [ ] | [Hub history supported; other repos pending](#letter-015) |
 | 016 | [JenniferPerret.com: Why I'm Writing This in Public](src/content/letter/016-why-im-writing-in-public.md) | 2026-04-04 | [ ] | [ ] | [Backfill count corrected; totals pending](#letter-016) |
 | 017 | [Every Morning at 9am: The Day I Learned My Agents Were Fighting Each Other](src/content/letter/017-every-morning-at-9am.md) | 2026-04-18 | [ ] | [ ] | [API claims corrected; measurements pending](#letter-017). Merged rate-limit drafts |
+| 018 | [The Guardrail That Locked Us Out: Lessons on BreakGlass and Feature Flags](src/content/letter/018-the-guardrail-that-locked-us-out.md) | 2026-12-06 | [ ] | [ ] | [Evidence and author review pending](#letter-018) |
 
 ## Progress
 
-- Reviewed: 0 / 18
-- Approved: 0 / 18
+- Reviewed: 0 / 19
+- Approved: 0 / 19
 
 ## Fact-check pass - October 8, 2026
 
@@ -113,3 +114,7 @@ Corrected the backfill count: 000-015 is sixteen letters. Recast claims that no 
 Corrected [REST authentication quotas](https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api): user, built-in Actions token, App installation, and App user token are distinct. Corrected conditional-request guarantees using [GitHub's API best practices](https://docs.github.com/en/rest/using-the-rest-api/best-practices-for-using-the-rest-api), GraphQL round-trip versus quota assumptions, default cron timezone, the runnable App-token example, and the Hub link. Removed unsupported "cheapest model" and agent-squad causation claims; the [April 10 changelog](https://github.blog/changelog/2026-04-10-enforcing-new-limits-and-retiring-opus-4-6-fast-from-copilot-pro/) addresses Copilot service/model limits, not REST quota.
 
 Confirm actual tokens, failure headers, schedules/timezones, request measurements, the twenty-one-workflow count, cache/GraphQL adoption, snapshot freshness, governor thresholds, and checkpoint/resume behavior at the letter date. The three-hundred-request reserve and permissive fallback need implementation evidence and an explicit risk policy. The 9am/month-long incident remains a personal report, not a verified performance trace.
+
+### Letter 018
+
+Author-provided draft; not included in the October 8 fact-check pass. Before publication, verify the release timeline, control and waiver behavior, production health and independent verification, reported failure counts and time costs, and claims about approvals and evidence against relevant records. Review current customer status and authorization to disclose operational details. Recommendations and illustrative thresholds are the author's judgment, not verified standards. Confirm the Copilot plan V2 workflow description and the staging-to-production steps against the actual session.
