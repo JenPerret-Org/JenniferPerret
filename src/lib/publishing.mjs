@@ -4,7 +4,11 @@ export const platforms = ['linkedin', 'x', 'bluesky', 'threads', 'mastodon', 'fa
 export const pillars = {
   'agents-coding': { label: 'Agents Writing Code', color: 'text-brand-blue' },
   'building-agents': { label: 'Building Agentic Solutions', color: 'text-brand-orange' },
-  'ai-general': { label: 'AI: The Bigger Picture', color: 'text-brand-pink' },
+  'ai-general': {
+    label: 'The Bigger Picture',
+    color: 'text-brand-pink',
+    description: 'Security and reliability, how AI is reshaping careers, and what to make of quantum computing and post-quantum cryptography. Room for a few good tangents, too.',
+  },
 };
 
 /** @param {string} tag */

@@ -7,10 +7,14 @@ export async function getStaticPaths() {
   const posts = await getLetters();
   return Object.entries(pillars).map(([id, pillar]) => ({
     params: { pillar: id },
-    props: { label: pillar.label, posts: posts.filter((post) => post.data.pillar === id) },
+    props: {
+      label: pillar.label,
+      description: 'description' in pillar ? pillar.description : `Letters exploring ${pillar.label.toLowerCase()}.`,
+      posts: posts.filter((post) => post.data.pillar === id),
+    },
   }));
 }
-const { label, posts } = Astro.props;
+const { label, description, posts } = Astro.props;
 ---
 
-<LetterList title={label} description={`Letters exploring ${label.toLowerCase()}.`} posts={posts} />
+<LetterList title={label} description={description} posts={posts} />
