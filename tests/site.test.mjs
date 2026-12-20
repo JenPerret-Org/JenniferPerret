@@ -56,7 +56,10 @@ async function build(root) {
 
 test('real production build excludes unpublished content everywhere and generates working discovery assets', { timeout: 120000 }, async (t) => {
   const root = await fixture(t);
-  await addLetter(root, 'published');
+  await addLetter(root, 'published', {
+    heroImage: '/images/messy-dimensional-frame.jpg',
+    heroImageAlt: 'The navy and orange sign',
+  });
   await addLetter(root, 'private-draft', { draft: true, title: 'UNPUBLISHED_DRAFT_SENTINEL' });
   await addLetter(root, 'future', { draft: true, title: 'UNPUBLISHED_FUTURE_SENTINEL', pubDate: '2099-01-01' });
   await addLetter(root, 'unscheduled', { draft: false, title: 'UNPUBLISHED_SCHEDULED_SENTINEL', pubDate: '2099-01-01' });
@@ -67,6 +70,22 @@ test('real production build excludes unpublished content everywhere and generate
   const home = await readFile(path.join(dist, 'index.html'), 'utf8');
   assert(home.includes(`rel="canonical" href="${expectedOrigin}/"`));
   assert(home.includes(`property="og:url" content="${expectedOrigin}/"`));
+  const homeDocument = parseHTML(home).document;
+  assert.equal(homeDocument.querySelector('meta[property="og:image"]')?.getAttribute('content'), `${expectedOrigin}/images/site-share.png`);
+  assert.equal(homeDocument.querySelector('meta[name="twitter:image"]')?.getAttribute('content'), `${expectedOrigin}/images/site-share.png`);
+  const projectsLink = [...homeDocument.querySelectorAll('main a[href="/projects"]')];
+  assert.equal(projectsLink.length, 1);
+  assert.match(projectsLink[0].textContent, /What I’m building/);
+  assert.match(projectsLink[0].closest('section').querySelector('h2').textContent, /Latest Letters/);
+  const projects = parseHTML(await readFile(path.join(dist, 'projects', 'index.html'), 'utf8')).document;
+  const projectCards = [...projects.querySelectorAll('main article')];
+  for (const [name, urls] of [
+    ['AgentCraftworks', ['https://agentcraftworks.com', 'https://github.com/AgentCraftworks']],
+    ['AICraftworks', ['https://aicraftworks.ai']],
+  ]) {
+    const card = projectCards.find((entry) => entry.querySelector('h2')?.textContent === name);
+    assert.deepEqual([...card.querySelectorAll('a[href]')].map((link) => link.getAttribute('href')), urls);
+  }
   const about = parseHTML(await readFile(path.join(dist, 'about', 'index.html'), 'utf8')).document;
   assert.equal(about.querySelector('img[alt="Jennifer Perret"]')?.getAttribute('src'), '/images/jennifer-perret-headshot.jpg');
   const githubLinks = [...about.querySelectorAll('a[href^="https://github.com/"]')];
@@ -86,6 +105,9 @@ test('real production build excludes unpublished content everywhere and generate
   await assert.rejects(readFile(path.join(dist, 'letter', 'private-draft', 'index.html')), { code: 'ENOENT' });
   const articlePath = path.join(dist, 'letter', 'published', 'index.html');
   const original = await readFile(articlePath, 'utf8');
+  const article = parseHTML(original).document;
+  assert.equal(article.querySelector('meta[property="og:image"]')?.getAttribute('content'), `${expectedOrigin}/images/messy-dimensional-frame.jpg`);
+  assert.equal(article.querySelector('meta[property="og:image:width"]'), null);
   await writeFile(articlePath, original.replace('/images/messy-hold-sign-only.jpg', '/images/Missing.jpg'));
   await assert.rejects(checkSite(root), /Missing local target/);
   await writeFile(articlePath, original.replace('rel="canonical"', 'rel="not-canonical"'));

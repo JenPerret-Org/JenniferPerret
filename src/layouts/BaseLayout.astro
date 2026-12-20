@@ -11,8 +11,9 @@ interface Props {
   noindex?: boolean;
 }
 
+const defaultShareImage = '/images/site-share.png';
 const { title, description = "AI Agentic Adventures & Misadventures: Learning in public through the messy transition to AI-driven development.",
-  articleDate, image = '/images/messy-dimensional-frame.jpg', imageAlt = 'A navy framed sign reads: Things are about to get messy, with orange paint dripping onto the frame', noindex = false } = Astro.props;
+  articleDate, image = defaultShareImage, imageAlt = 'Jennifer Perret: Adventures & Misadventures, beside a crooked navy JP sign with an orange paint drip', noindex = false } = Astro.props;
 const canonical = canonicalUrl(Astro.url.pathname, Astro.site!);
 const socialImage = new URL(image, Astro.site!).href;
 ---
@@ -31,6 +32,13 @@ const socialImage = new URL(image, Astro.site!).href;
     <meta property="og:type" content={articleDate ? 'article' : 'website'} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={socialImage} />
+    {image === defaultShareImage && (
+      <>
+        <meta property="og:image:type" content="image/png" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+      </>
+    )}
     <meta property="og:image:alt" content={imageAlt} />
     {articleDate && <meta property="article:published_time" content={articleDate.toISOString()} />}
     <meta name="twitter:card" content="summary_large_image" />
@@ -38,7 +46,8 @@ const socialImage = new URL(image, Astro.site!).href;
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={socialImage} />
     <meta name="twitter:image:alt" content={imageAlt} />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -49,9 +58,9 @@ const socialImage = new URL(image, Astro.site!).href;
     <a href="#main-content" class="skip-link">Skip to content</a>
     {import.meta.env.DEV && <div class="preview-banner">Local editorial preview: includes drafts and future letters. Do not share this server publicly.</div>}
     <nav class="sticky top-0 z-50 bg-brand-darker/80 backdrop-blur-md border-b border-white/5">
-      <div class="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
-        <a href="/" class="text-xl font-bold text-brand-blue tracking-tight">
-          JP
+      <div class="max-w-5xl mx-auto px-6 py-2.5 flex items-center justify-between gap-4">
+        <a href="/" class="shrink-0" aria-label="Jennifer Perret home">
+          <img src="/images/jp-sign.svg" width="48" height="48" alt="" />
         </a>
         <div class="flex flex-wrap items-center gap-4 md:gap-8">
           <a href="/letter" class="text-sm text-brand-muted hover:text-brand-light transition-colors">Weekly Letter</a>

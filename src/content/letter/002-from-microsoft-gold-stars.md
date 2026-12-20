@@ -43,7 +43,7 @@ So I started AI CRAFTWORKS, LLC. One person. One LLC. Building AgentCraftworks, 
 
 I'm not a 22-year-old in a garage with a hoodie and a dream. I'm a former Microsoft product leader with enterprise scars, compliance knowledge, and the technical background to understand what I'm building. That's not a disadvantage. In this problem space, it might be the most important advantage there is.
 
-The product is AgentCraftworks: governance infrastructure that lets enterprises deploy AI agents with the same confidence they deploy human-managed software. Rate limiting, compliance controls, audit trails, identity management for non-human actors. The things that need to exist before any serious enterprise will let agents loose in production.
+The product is [AgentCraftworks](https://agentcraftworks.com): governance infrastructure that lets enterprises deploy AI agents with the same confidence they deploy human-managed software. Rate limiting, compliance controls, audit trails, identity management for non-human actors. The things that need to exist before any serious enterprise will let agents loose in production.
 
 I'd be dishonest if I didn't mention this: leaving a big org for a one-person LLC is lonely.
 
