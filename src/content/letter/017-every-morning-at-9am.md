@@ -11,7 +11,7 @@ Every morning. Somewhere around 9am. Like clockwork.
 
 My workflows would start failing. Nothing dramatic, nothing that pages you. Just quiet 403s. Issues going untriaged. PRs sitting unreviewed. CI failures piling up undiagnosed while I was in meetings assuming the machines had it handled.
 
-I am building [AgentCraftworks](https://github.com/AgentCraftworks/AgentCraftworks), a governance and orchestration platform, so that enterprises can run AI agents on GitHub *safely*. And for the better part of a month, my own agents were thrashing the API and taking each other down before lunch, and I could not tell you why.
+I am building [AgentCraftworks](https://agentcraftworks.com), a governance and orchestration platform, so that enterprises can run AI agents on GitHub *safely*. And for the better part of a month, my own agents were thrashing the API and taking each other down before lunch, and I could not tell you why.
 
 When I finally dug in, the answer was humbling in its simplicity. I had run out of GitHub API quota.
 

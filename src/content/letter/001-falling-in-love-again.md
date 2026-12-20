@@ -33,7 +33,7 @@ The wall stopped being a wall. It became a speed bump.
 
 The absurd problems didn't disappear. They stopped being terminal. I could ask, get unstuck, keep moving. The ratio of building to fighting the toolchain shifted hard in favor of building, and that changed everything.
 
-So I decided to build a website. Not just any website, but one for the company I was forming around the idea that AI agents needed governance. AICraftworks.ai.
+So I decided to build a website. Not just any website, but one for the company I was forming around the idea that AI agents needed governance. [AICraftworks.ai](https://aicraftworks.ai).
 
 I hadn't built a site from scratch in, let's not count the years. The landscape had changed so completely I was effectively starting from zero. React? Next.js? Static site generators? Serverless? Edge functions? Every term led to five more terms, each with its own ecosystem and its own strongly held opinions.
 
