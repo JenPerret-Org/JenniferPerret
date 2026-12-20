@@ -52,7 +52,7 @@ My credibility comes from saying plainly what went wrong — the ungoverned agen
 
 ### 6. Use AI to buy thinking time, not to skip it
 
-The real question isn't "can I make it go faster?" It's what to delegate so I have *more* room to think, pause, write, and re-write until it's right. AI drafts and gathers. I decide what's true and what it means.
+The real question isn't "can I make it go faster?" It's what to delegate so I have *more* room to think, pause, write, and re-write until it's right.
 
 ---
 
