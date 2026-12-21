@@ -1,0 +1,14 @@
+{
+  "scriptFile": "index.cjs",
+  "bindings": [
+    {
+      "authLevel": "anonymous",
+      "type": "httpTrigger",
+      "direction": "in",
+      "name": "req",
+      "methods": ["get", "post"],
+      "route": "editor/{*path}"
+    },
+    { "type": "http", "direction": "out", "name": "res" }
+  ]
+}

@@ -31,10 +31,13 @@ jobs:
       - run: npm run check
       - run: npm test
       - run: npm run build
+      - if: github.ref_name == 'staging'
+        run: node scripts/build-editor.mjs
       - uses: Azure/static-web-apps-deploy@v1
         with:
           azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
           action: upload
           app_location: dist
+          api_location: ${{ github.ref_name == 'staging' && '.editor-api' || '' }}
           skip_app_build: true
           skip_api_build: true

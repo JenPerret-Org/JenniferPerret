@@ -21,9 +21,9 @@ npm run build
 npm run preview
 ```
 
-Production builds exclude drafts and future letters from **pages, listings, RSS, sitemap, public JSON, and search**. A non-draft must also have both author-review boxes checked in the review tracker. All 18 existing letters remain drafts.
+Production builds exclude drafts and future letters from **pages, listings, RSS, sitemap, public JSON, and search**. A non-draft must also have both author-review boxes checked in the review tracker.
 
-Only the author approves publication. After approval, set `draft: false` in a reviewed pull request to `staging`, check staging.jenperret.com, then promote `staging` to `main` for production. Validation does not deploy. A future publication date requires another build after that date; there is no scheduler.
+Once the [editor is configured](docs/hosting.md#enable-the-staging-letter-editor), the author can sign in to [the staging letter editor](https://staging.jenperret.com/api/editor), review a rendered draft, and open its publishing pull request from the site. Merge into `staging`, verify the result, then promote `staging` to `main` for production. A future publication date requires another build after that date; there is no scheduler.
 
 ## Distribute with PolyPost
 

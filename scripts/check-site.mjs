@@ -132,8 +132,14 @@ export async function checkSite(root = process.cwd()) {
     assert(robots.includes(`Sitemap: ${new URL('/sitemap.xml', brand.site).href}`), 'Missing robots sitemap');
   }
   assert(files.has('staticwebapp.config.json'), 'Missing Azure Static Web Apps configuration');
-  const swaHeaders = JSON.parse(await readFile(path.join(dist, 'staticwebapp.config.json'), 'utf8')).globalHeaders ?? {};
+  const swaConfig = JSON.parse(await readFile(path.join(dist, 'staticwebapp.config.json'), 'utf8'));
+  const swaHeaders = swaConfig.globalHeaders ?? {};
   assert.equal(swaHeaders['X-Robots-Tag'], brand.environment === 'staging' ? 'noindex, nofollow' : undefined, 'Only staging may send X-Robots-Tag');
+  const editorRoutes = (swaConfig.routes ?? []).filter(({ route }) => route.startsWith('/api/editor'));
+  assert.deepEqual(editorRoutes, brand.environment === 'staging'
+    ? ['/api/editor', '/api/editor/*'].map((route) => ({ route, allowedRoles: ['letter_editor'] }))
+    : [], 'Only staging may expose the role-gated editor');
+  assert(![...files].some((file) => file.startsWith('api/editor/') || file.startsWith('.editor-api/')), 'Editor files leaked into the public build');
   assert(![...files].some((file) => file.startsWith('.social/') || file.endsWith('.md') && file.startsWith('letter/')), 'Private source or social kit leaked into output');
   console.log(`Checked ${html.size} pages, local links/images, ${posts.length} published letters, draft exclusion, feeds, sitemap, and search assets.`);
 }

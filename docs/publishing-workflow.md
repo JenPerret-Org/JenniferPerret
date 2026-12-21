@@ -56,6 +56,10 @@ Use descriptive filenames, alt text and reasonably sized images. No automatic im
 
 ## Approval and publication
 
+**From the site:** Open the [staging letter editor](https://staging.jenperret.com/api/editor) once [access is configured](hosting.md#enable-the-staging-letter-editor). It lists `draft: true` letters from the last successful staging deploy. Open a letter to see the same article layout used by the public site. After reviewing the exact text, check the approval box and select **Approve and open publishing PR**. The editor updates only the selected letter and its tracker row in a PR targeting `staging`; if the letter changed since preview, wait for a fresh staging deployment and review it again. The author still merges that PR, checks staging, and promotes `staging` to `main`. Nothing is sent to Substack or social platforms.
+
+**Manual option:**
+
 1. **Agent:** Help research, fact-check and preview the piece under `WRITING-POLICY.md`. Passing checks is not editorial approval.
 2. **Author:** Resolve outstanding claims, review the final text, and mark the exact letter row **Reviewed** and **Approved** in `DRAFT-REVIEW-TRACKER.md`. A copy-ready approval is:
 
@@ -92,7 +96,7 @@ Search is generated after the build, so it is intentionally unavailable in `npm 
 
 ## CI, hosting and launch boundaries
 
-Pull requests run the same checks for both production and staging builds without deploying or uploading a draft preview. Pushes to `staging` deploy to staging.jenperret.com (robots blocked, `X-Robots-Tag: noindex`); pushes to `main` deploy to www.jenperret.com once their custom domains are configured. Both run Node 22 and must pass checks before upload. Staging applies the same draft/approval rules as production; it is a rehearsal, not a draft preview. See [Hosting and environments](hosting.md).
+Pull requests run the same checks for both production and staging builds without deploying or uploading a draft preview. Pushes to `staging` deploy to staging.jenperret.com (robots blocked, `X-Robots-Tag: noindex`); pushes to `main` deploy to www.jenperret.com once their custom domains are configured. Both run Node 22 and must pass checks before upload. Public staging routes apply the same draft/approval rules as production; the signed-in editor is separate. See [Hosting and environments](hosting.md).
 
 **Maintainer actions outside this checkout:** Require the `validate` job in branch protection/rulesets for `staging` and `main`, restrict who can change workflows and editorial approval records, and add required reviewers to the `production` GitHub environment. A production artifact and a protected deployment are different controls.
 
