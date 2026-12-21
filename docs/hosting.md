@@ -7,6 +7,14 @@
 
 Both are Azure Static Web Apps (Standard) in resource group `rg-jenp-site`, defined in `infra/main.bicep`. `.github/workflows/deploy.yml` builds with `DEPLOY_ENV` set from the branch and uploads `dist` using the GitHub environment secret `AZURE_STATIC_WEB_APPS_API_TOKEN`. Pull-request preview environments are disabled so unreviewed branches never get public URLs.
 
+## Enable the staging letter editor
+
+1. In `swa-jenp-staging` → **Role management**, use **Invite** with GitHub as the identity provider, the author's GitHub username, the `staging.jenperret.com` domain, and the custom `letter_editor` role. The author accepts the invitation and signs in with that GitHub account.
+2. Set `LETTER_EDITOR_GITHUB_TOKEN` under **Environment variables** on `swa-jenp-staging` only. Use a fine-grained GitHub token restricted to `JenPerret-Org/JenniferPerret` with **Contents: Read and write** and **Pull requests: Read and write**. Follow the organization's token approval and expiration policies. Do not put this token in browser code, repository files, or workflow logs. Without it, the author can review drafts but cannot open publishing PRs.
+3. After the changes deploy to staging, open [the editor](https://staging.jenperret.com/api/editor). Confirm that signed-out and uninvited accounts cannot read either the draft list or an individual draft address. Confirm the invited account can open both. The site accepts publication approvals only on the staging custom domain.
+
+The staging deployment packages draft HTML into the managed API separately from `dist`. Do not deploy the API bundle as static files or attach it to a public CI artifact. Production receives neither the editor API nor its draft bundle. GitHub Markdown remains visible because the repository is public; use private storage for confidential future material.
+
 ## Flow
 
 1. Open a pull request to `staging`. Validation builds both environments.

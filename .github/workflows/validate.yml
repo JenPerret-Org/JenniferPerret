@@ -26,3 +26,5 @@ jobs:
       - run: npm run check
       - run: npm test
       - run: npm run build
+      - if: matrix.deploy-env == 'staging'
+        run: node scripts/build-editor.mjs

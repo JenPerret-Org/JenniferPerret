@@ -3,24 +3,27 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import { render } from 'astro:content';
 import { getLetters } from '../../lib/letters';
 import { isPublished, letterPath, pillars, tagSlug } from '../../lib/publishing.mjs';
+import { editorPreviewEnabled, editorPreviewRevision } from '../../lib/editor-preview.mjs';
 
 export async function getStaticPaths() {
-  const posts = await getLetters();
+  const editor = editorPreviewEnabled();
+  const posts = await getLetters(editor || import.meta.env.DEV);
   return posts.map((post) => ({
     params: { slug: post.id },
-    props: { post },
+    props: { post, editor },
   }));
 }
 
-const { post } = Astro.props;
+const { post, editor } = Astro.props;
 const { Content } = await render(post);
+const revision = editor && post.data.draft ? editorPreviewRevision(post.id) : undefined;
 
 const posts = await getLetters();
 const related = posts.filter((entry) => entry.id !== post.id && entry.data.pillar === post.data.pillar).slice(0, 3);
 ---
 
 <BaseLayout title={`${post.data.title} | Jennifer Perret`} description={post.data.description}
-  articleDate={post.data.pubDate} image={post.data.heroImage} imageAlt={post.data.heroImageAlt}>
+  articleDate={post.data.pubDate} image={post.data.heroImage} imageAlt={post.data.heroImageAlt} noindex={editor}>
   <article class="max-w-3xl mx-auto px-6 py-20">
     <header class="mb-12">
       <div class="flex items-center gap-3 mb-4">
@@ -53,6 +56,21 @@ const related = posts.filter((entry) => entry.id !== post.id && entry.data.pilla
     </div>
 
     <footer class="mt-16 pt-8 border-t border-white/5">
+      {revision && (
+        <section aria-labelledby="editor-heading" class="mb-12 rounded-xl border border-white/10 p-6">
+          <a href="/api/editor" class="text-brand-orange">&larr; Back to drafts</a>
+          <h2 id="editor-heading" class="mt-4 text-xl font-bold">Approve for publication</h2>
+          <p class="my-4 text-brand-muted">This opens a pull request to staging. It does not publish the letter immediately or send it to subscribers.</p>
+          <form method="post" action={`/api/editor/${post.id}/publish`}>
+            <input type="hidden" name="revision" value={revision} />
+            <label class="block mb-4">
+              <input type="checkbox" name="approve" value="yes" required />
+              I have reviewed this version and approve it for publication on www.jenperret.com.
+            </label>
+            <button type="submit" class="rounded-lg bg-brand-orange px-4 py-2 font-semibold text-brand-darker">Approve and open publishing PR</button>
+          </form>
+        </section>
+      )}
       {related.length > 0 && (
         <aside class="mb-12" aria-label="Related letters">
           <h2 class="text-xl font-bold mb-4">More on this topic</h2>
